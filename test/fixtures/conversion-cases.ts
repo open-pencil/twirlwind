@@ -9,6 +9,56 @@ export type ConversionCase = {
 
 export const conversionCases: ConversionCase[] = [
   {
+    name: 'a color from a variable',
+    style: { color: 'var(--ink)' },
+    className: 'text-(--ink)',
+    declarations: [['color', 'var(--ink)']]
+  },
+  {
+    name: 'a font size from a variable, which the text utility reads as a color untyped',
+    style: { fontSize: 'var(--size)' },
+    className: 'text-(length:--size)',
+    declarations: [['font-size', 'var(--size)']]
+  },
+  {
+    name: 'a font family from a variable, which the font utility reads as a weight untyped',
+    style: { fontFamily: 'var(--family)' },
+    className: 'font-(family-name:--family)',
+    declarations: [['font-family', 'var(--family)']]
+  },
+  {
+    name: 'a font weight from a variable',
+    style: { fontWeight: 'var(--weight)' },
+    className: 'font-(--weight)',
+    declarations: [['font-weight', 'var(--weight)']]
+  },
+  {
+    name: 'a border width from a variable, which the border utility reads as a color untyped',
+    style: { borderWidth: 'var(--edge)' },
+    className: 'border-(length:--edge)',
+    declarations: [['border-width', 'var(--edge)']]
+  },
+  {
+    name: 'one side’s border width from a variable',
+    style: { borderTopWidth: 'var(--top)' },
+    className: 'border-t-(length:--top)',
+    declarations: [['border-top-width', 'var(--top)']]
+  },
+  {
+    name: 'outline, stroke, and decoration widths from a variable',
+    style: {
+      outlineWidth: 'var(--ring)',
+      strokeWidth: 'var(--line)',
+      textDecorationThickness: 'var(--rule)'
+    },
+    className: 'outline-(length:--ring) stroke-(length:--line) decoration-(length:--rule)',
+    declarations: [
+      ['outline-width', 'var(--ring)'],
+      ['stroke-width', 'var(--line)'],
+      ['text-decoration-thickness', 'var(--rule)']
+    ]
+  },
+  {
     name: 'radius on the theme scale',
     style: { borderRadius: '12px' },
     className: 'rounded-xl',
