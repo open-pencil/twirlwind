@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- **Variables keep the property they set.** A `var()` is typed where Tailwind v4 would read an untyped one as another property: `font-size: var(--size)` is `text-(length:--size)`, not `text-(--size)`, a color, and `font-family: var(--family)` is `font-(family-name:--family)`, not `font-(--family)`, a weight. Border, outline, stroke, and decoration widths from a variable are `border-(length:--edge)` and the like rather than colors, and `font-weight: var(--weight)` is `font-(--weight)`.
+
 ## 0.4.1
 
 ### Fixes

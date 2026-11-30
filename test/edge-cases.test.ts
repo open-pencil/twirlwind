@@ -132,7 +132,7 @@ test('var() references produce Tailwind v4 variable syntax', () => {
   expect(twirl({ backgroundColor: 'var(--surface)' })).toBe('bg-(--surface)')
   expect(twirl({ padding: 'var(--gutter)' })).toBe('p-(--gutter)')
   expect(twirl({ gap: 'var(--grid-gap)' })).toBe('gap-(--grid-gap)')
-  expect(twirl({ fontSize: 'var(--text-lg)' })).toBe('text-(--text-lg)')
+  expect(twirl({ fontSize: 'var(--text-lg)' })).toBe('text-(length:--text-lg)')
 })
 
 test('calc() expressions in arbitrary values', () => {

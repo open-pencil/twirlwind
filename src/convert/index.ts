@@ -664,46 +664,59 @@ function byCanonicalKey(table: Record<string, string>): Record<string, string> {
   return Object.fromEntries(Object.entries(table).map(([key, value]) => [canonical(key), value]))
 }
 
-const varPrefixes: Record<string, string> = {
-  color: 'text',
-  'background-color': 'bg',
-  'border-color': 'border',
-  'border-top-color': 'border-t',
-  'border-right-color': 'border-r',
-  'border-bottom-color': 'border-b',
-  'border-left-color': 'border-l',
-  'outline-color': 'outline',
-  fill: 'fill',
-  stroke: 'stroke',
-  'caret-color': 'caret',
-  'accent-color': 'accent',
-  'text-decoration-color': 'decoration',
-  width: 'w',
-  height: 'h',
-  'min-width': 'min-w',
-  'min-height': 'min-h',
-  'max-width': 'max-w',
-  'max-height': 'max-h',
-  padding: 'p',
-  'padding-top': 'pt',
-  'padding-right': 'pr',
-  'padding-bottom': 'pb',
-  'padding-left': 'pl',
-  margin: 'm',
-  'margin-top': 'mt',
-  'margin-right': 'mr',
-  'margin-bottom': 'mb',
-  'margin-left': 'ml',
-  gap: 'gap',
-  'row-gap': 'gap-y',
-  'column-gap': 'gap-x',
-  'font-size': 'text',
-  'font-family': 'font',
-  'border-radius': 'rounded',
-  'border-width': 'border',
-  'box-shadow': 'shadow',
-  'line-height': 'leading',
-  'letter-spacing': 'tracking'
+/**
+ * The utility each property takes a `var()` in, `prefix-(--name)`, with the type Tailwind needs
+ * where the utility sets several properties and would read an untyped variable as another:
+ * `text-(--x)` is a color, so a font size is `text-(length:--x)`.
+ */
+const varUtilities: Record<string, [prefix: string, type?: string]> = {
+  color: ['text'],
+  'background-color': ['bg'],
+  'border-color': ['border'],
+  'border-top-color': ['border-t'],
+  'border-right-color': ['border-r'],
+  'border-bottom-color': ['border-b'],
+  'border-left-color': ['border-l'],
+  'outline-color': ['outline'],
+  fill: ['fill'],
+  stroke: ['stroke'],
+  'caret-color': ['caret'],
+  'accent-color': ['accent'],
+  'text-decoration-color': ['decoration'],
+  width: ['w'],
+  height: ['h'],
+  'min-width': ['min-w'],
+  'min-height': ['min-h'],
+  'max-width': ['max-w'],
+  'max-height': ['max-h'],
+  padding: ['p'],
+  'padding-top': ['pt'],
+  'padding-right': ['pr'],
+  'padding-bottom': ['pb'],
+  'padding-left': ['pl'],
+  margin: ['m'],
+  'margin-top': ['mt'],
+  'margin-right': ['mr'],
+  'margin-bottom': ['mb'],
+  'margin-left': ['ml'],
+  gap: ['gap'],
+  'row-gap': ['gap-y'],
+  'column-gap': ['gap-x'],
+  'font-size': ['text', 'length'],
+  'font-family': ['font', 'family-name'],
+  'font-weight': ['font'],
+  'border-radius': ['rounded'],
+  'border-width': ['border', 'length'],
+  'border-top-width': ['border-t', 'length'],
+  'border-right-width': ['border-r', 'length'],
+  'border-bottom-width': ['border-b', 'length'],
+  'border-left-width': ['border-l', 'length'],
+  'outline-width': ['outline', 'length'],
+  'stroke-width': ['stroke', 'length'],
+  'text-decoration-thickness': ['decoration', 'length'],
+  'box-shadow': ['shadow'],
+  'line-height': ['leading'],
+  'letter-spacing': ['tracking']
 }
 
 function convertThemeVariable(
@@ -720,8 +733,10 @@ function convertThemeVariable(
 
 function convertVarReference(declaration: Declaration): string | undefined {
   const name = variableReference(declaration.value)
-  const prefix = varPrefixes[declaration.property]
-  return name && prefix ? `${prefix}-(${name})` : undefined
+  const utility = varUtilities[declaration.property]
+  if (!name || !utility) return undefined
+  const [prefix, type] = utility
+  return `${prefix}-(${type ? `${type}:` : ''}${name})`
 }
 
 const gradientDirections: Record<string, string> = {
